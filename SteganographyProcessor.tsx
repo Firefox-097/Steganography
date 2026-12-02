@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { encodeMessage, decodeMessage } from '../lib/steganography';
+import { encodeMessage, decodeMessage } from './steganography';
 
 interface SteganographyProcessorProps {
   imageDataUrl: string;
@@ -42,7 +42,7 @@ export default function SteganographyProcessor({ imageDataUrl, onReset }: Stegan
       }, 2000);
     } catch (error) {
       console.error('Processing error:', error);
-      setResult('Error processing image. Please try again.');
+      alert(error instanceof Error ? error.message : 'Error processing image. Please try again.');
       setProcessing(false);
     }
   };
@@ -138,7 +138,7 @@ export default function SteganographyProcessor({ imageDataUrl, onReset }: Stegan
                 <h3 className="text-lg font-semibold text-gray-800">Analysis Results</h3>
                 <div className="flex items-center space-x-2">
                   <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
-                  <span className="text-sm text-gray-600">AI Analysis</span>
+                  <span className="text-sm text-gray-600">Message check</span>
                 </div>
               </div>
 
@@ -185,7 +185,7 @@ export default function SteganographyProcessor({ imageDataUrl, onReset }: Stegan
                       } text-xl mt-1`}></i>
                       <div>
                         <h4 className="font-semibold text-gray-800 mb-2">
-                          {mode === 'encode' ? 'Encoding Complete!' : 'Hidden Message Detected!'}
+                          {mode === 'encode' ? 'Encoding Complete!' : result.includes('No hidden message') ? 'No App Message Found' : 'Hidden Message Detected!'}
                         </h4>
                         <p className="text-gray-700 leading-relaxed">{result}</p>
                       </div>
@@ -214,6 +214,7 @@ export default function SteganographyProcessor({ imageDataUrl, onReset }: Stegan
                 </div>
               )}
             </div>
+            <p className="text-sm text-gray-600">Checks messages encoded by this version of the app. A negative result does not rule out other steganography methods or older app messages.</p>
           </div>
         </div>
       </div>

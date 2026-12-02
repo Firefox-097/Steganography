@@ -4,8 +4,8 @@ export default function Features() {
   const features = [
     {
       icon: 'ri-brain-line',
-      title: 'AI-Powered Detection',
-      description: 'Advanced machine learning algorithms analyze images for hidden steganographic content with high accuracy.',
+      title: 'App Message Detection',
+      description: 'Checks for messages encoded by this version of the app using a signature and checksum.',
       color: 'from-blue-500 to-blue-600'
     },
     {
@@ -29,7 +29,7 @@ export default function Features() {
     {
       icon: 'ri-lock-line',
       title: 'Message Encoding',
-      description: 'Not just detection - encode your own secret messages into images with professional-grade encryption.',
+      description: 'Encode your own messages into images. Messages are hidden but are not encrypted.',
       color: 'from-red-500 to-red-600'
     },
     {
@@ -48,8 +48,7 @@ export default function Features() {
             Powerful Features
           </h2>
           <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-            Our advanced steganography platform combines cutting-edge AI with intuitive design 
-            to provide comprehensive image analysis and message hiding capabilities.
+            Hide messages in images and recover messages encoded by this app.
           </p>
         </div>
 

@@ -21,8 +21,7 @@ export default function Hero() {
           </h1>
           
           <p className="text-xl text-gray-600 mb-8 max-w-3xl mx-auto leading-relaxed animate-fade-in-up animation-delay-200">
-            Discover hidden messages in images with our AI-powered steganography detection. 
-            Upload, analyze, encode, and decode with advanced LSB techniques and machine learning algorithms.
+            Hide and recover messages using this app. The decoder checks for messages created by this version of the app; it cannot identify every steganography method.
           </p>
           
           <div className="flex flex-col sm:flex-row gap-4 justify-center items-center animate-fade-in-up animation-delay-400">
@@ -36,7 +35,7 @@ export default function Hero() {
             </div>
             <div className="flex items-center space-x-2 text-sm text-gray-500">
               <i className="ri-brain-line text-purple-500"></i>
-              <span>AI-Powered Analysis</span>
+              <span>Message Integrity Check</span>
             </div>
           </div>
         </div>
