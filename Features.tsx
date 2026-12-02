@@ -11,7 +11,7 @@ export default function Features() {
     {
       icon: 'ri-shield-check-line',
       title: 'Secure Processing',
-      description: 'All image processing happens locally in your browser. Your images never leave your device.',
+      description: 'Encoding and decoding run in your browser. Model analysis sends the image to the analysis service.',
       color: 'from-green-500 to-green-600'
     },
     {
@@ -23,7 +23,7 @@ export default function Features() {
     {
       icon: 'ri-eye-line',
       title: 'Real-time Analysis',
-      description: 'Instant detection and visualization of hidden messages using advanced LSB steganography techniques.',
+      description: 'Recover valid messages created by this version of the app using LSB steganography.',
       color: 'from-orange-500 to-orange-600'
     },
     {
@@ -35,7 +35,7 @@ export default function Features() {
     {
       icon: 'ri-download-line',
       title: 'Export Results',
-      description: 'Download processed images and detailed analysis reports for further investigation or documentation.',
+      description: 'Download your encoded image as a PNG file.',
       color: 'from-indigo-500 to-indigo-600'
     }
   ];
