@@ -4,3 +4,5 @@ out/
 next-env.d.ts
 pnpm-workspace.yaml
 *.tsbuildinfo
+__pycache__/
+*.pyc

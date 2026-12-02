@@ -15,6 +15,29 @@ export default function SteganographyProcessor({ imageDataUrl, onReset }: Stegan
   const [processing, setProcessing] = useState(false);
   const [encodedImageUrl, setEncodedImageUrl] = useState<string | null>(null);
   const [showResult, setShowResult] = useState(false);
+  const [modelResult, setModelResult] = useState<string | null>(null);
+  const [modelLoading, setModelLoading] = useState(false);
+  const modelApi = process.env.NEXT_PUBLIC_STEGO_API_URL;
+
+  const analyzeWithModel = async () => {
+    if (!modelApi) return;
+    setModelLoading(true);
+    setModelResult(null);
+    try {
+      const blob = await (await fetch(imageDataUrl)).blob();
+      const form = new FormData();
+      form.append('image', blob, 'image');
+      const response = await fetch(`${modelApi.replace(/\/$/, '')}/predict`, { method: 'POST', body: form });
+      if (!response.ok) throw new Error('Model service could not analyze this image.');
+      const data: { stego_score: number } = await response.json();
+      if (typeof data.stego_score !== 'number' || !Number.isFinite(data.stego_score)) throw new Error('Model returned an invalid response.');
+      setModelResult(`Experimental stego score: ${(data.stego_score * 100).toFixed(1)}%. This score is not a reliable forensic conclusion.`);
+    } catch (error) {
+      setModelResult(error instanceof Error ? error.message : 'Model service is unavailable.');
+    } finally {
+      setModelLoading(false);
+    }
+  };
 
   const handleProcess = async () => {
     setProcessing(true);
@@ -133,6 +156,16 @@ export default function SteganographyProcessor({ imageDataUrl, onReset }: Stegan
           </div>
 
           <div className="space-y-6">
+            {modelApi && (
+              <div className="bg-blue-50 rounded-2xl p-6">
+                <h3 className="text-lg font-semibold text-gray-800 mb-2">Experimental model analysis</h3>
+                <p className="text-sm text-gray-600 mb-4">Sends the image to the configured model service. Results are experimental.</p>
+                <button onClick={analyzeWithModel} disabled={modelLoading} className="w-full py-3 rounded-xl bg-blue-600 text-white disabled:bg-gray-400">
+                  {modelLoading ? 'Analyzing...' : 'Analyze with model'}
+                </button>
+                {modelResult && <p className="mt-3 text-sm text-gray-700" role="status">{modelResult}</p>}
+              </div>
+            )}
             <div className="bg-gray-50 rounded-2xl p-6 animate-fade-in animation-delay-300">
               <div className="flex items-center justify-between mb-4">
                 <h3 className="text-lg font-semibold text-gray-800">Analysis Results</h3>
