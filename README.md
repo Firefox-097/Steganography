@@ -12,6 +12,11 @@ Steganography is the practice of concealing information inside another file, suc
 - Decode hidden messages from images
 - Simple and user-friendly interface
 - Browser-based application
+- Experimental model for a specific sequential red-channel LSB method
+
+The detector is experimental, not a forensic tool. Short messages are often
+missed and ordinary images can be flagged. It is not a general detector for
+all steganography methods. See [training results](training/README.md).
 
 ## How to Use
 

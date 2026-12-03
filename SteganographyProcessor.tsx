@@ -28,10 +28,12 @@ export default function SteganographyProcessor({ imageDataUrl, onReset }: Stegan
       const form = new FormData();
       form.append('image', blob, 'image');
       const response = await fetch(`${modelApi.replace(/\/$/, '')}/predict`, { method: 'POST', body: form });
-      if (!response.ok) throw new Error('Model service could not analyze this image.');
-      const data: { stego_score: number } = await response.json();
+      if (!response.ok) throw new Error('Model service could not analyze this image. Use an image of at least 4096 pixels and no larger than 10 MB.');
+      const data: { stego_score: number; result: string } = await response.json();
       if (typeof data.stego_score !== 'number' || !Number.isFinite(data.stego_score)) throw new Error('Model returned an invalid response.');
-      setModelResult(`Experimental stego score: ${(data.stego_score * 100).toFixed(1)}%. This score is not a reliable forensic conclusion.`);
+      if (data.result !== 'suspicious' && data.result !== 'no_clear_evidence') throw new Error('The model service is updating. Please try again shortly.');
+      const outcome = data.result === 'suspicious' ? 'Possible sequential LSB signal.' : 'No clear sequential LSB signal.';
+      setModelResult(`${outcome} This is an experimental result, not proof: false alarms and missed hidden messages are possible.`);
     } catch (error) {
       setModelResult(error instanceof Error ? error.message : 'Model service is unavailable.');
     } finally {
@@ -158,8 +160,9 @@ export default function SteganographyProcessor({ imageDataUrl, onReset }: Stegan
           <div className="space-y-6">
             {modelApi && (
               <div className="bg-blue-50 rounded-2xl p-6">
-                <h3 className="text-lg font-semibold text-gray-800 mb-2">Experimental model analysis</h3>
-                <p className="text-sm text-gray-600 mb-4">Sends the image to the configured model service. Results are experimental.</p>
+                <h3 className="text-lg font-semibold text-gray-800 mb-2">Experimental LSB detection</h3>
+                <p className="text-sm text-gray-600 mb-4">Checks for one hiding method: sequential red-channel LSB replacement. Best tested on lossless images derived from photos. The image is sent to the model service.</p>
+                <p className="text-sm text-gray-600 mb-4">Short messages are often missed. This is not a general steganography detector.</p>
                 <button onClick={analyzeWithModel} disabled={modelLoading} className="w-full py-3 rounded-xl bg-blue-600 text-white disabled:bg-gray-400">
                   {modelLoading ? 'Analyzing...' : 'Analyze with model'}
                 </button>
